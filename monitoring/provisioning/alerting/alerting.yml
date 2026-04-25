@@ -1,0 +1,44 @@
+# Vaccine Shipment Alerting Rules
+# This file configures Grafana alerting for shipment reverts
+
+groups:
+  - name: vaccine_shipment_alerts
+    folder: vaccine-alerts
+    interval: 30s
+    rules:
+      # Alert: More than 3 shipment reverts in 10 minutes
+      - alert: HighShipmentReverts
+        title: High Shipment Reverts Detected
+        expr: sum_over_time(shipment_reverts_total[10m]) > 3
+        for: 1m
+        labels:
+          severity: critical
+          team: vaccine-operations
+        annotations:
+          summary: "High number of shipment transaction reverts detected"
+          description: "More than 3 shipment transactions have reverted in the last 10 minutes. This may indicate temperature threshold breaches or other smart contract failures."
+          runbook_url: "https://example.com/runbook/high-reverts"
+        
+      # Alert: Temperature exceeds threshold
+      - alert: TemperatureThresholdBreach
+        title: Temperature Threshold Breach
+        expr: shipment_temperature_celsius > 39
+        for: 30s
+        labels:
+          severity: critical
+          team: vaccine-operations
+        annotations:
+          summary: "Temperature threshold breach detected"
+          description: "Shipment temperature has exceeded the safety threshold of 39°C. Current value: {{ $value }}°C"
+          
+      # Alert: Block time anomaly
+      - alert: BlockTimeAnomaly
+        title: Ethereum Block Time Anomaly
+        expr: ethereum_block_time_seconds > 20
+        for: 5m
+        labels:
+          severity: warning
+          team: infrastructure
+        annotations:
+          summary: "Ethereum block time is unusually high"
+          description: "Block time has exceeded 20 seconds. Current: {{ $value }}s"
