@@ -2,21 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { ethers } from 'ethers';
 import { useWatchContractEvent } from 'wagmi';
-import { http, createConfig } from 'wagmi';
-import { mainnet, sepolia } from 'wagmi/chains';
 
-// Wagmi configuration - uses localhost for local testing, switch to sepolia for production
-const config = createConfig({
-  chains: [mainnet, sepolia],
-  transports: {
-    [mainnet.id]: http('http://127.0.0.1:8545'),
-    [sepolia.id]: http('http://127.0.0.1:8545'),
-  },
-});
-
-// Default to Hardhat local proxy address (update after deploy if different)
-const CONTRACT_ADDRESS = "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0";
-const RPC_URL = "http://127.0.0.1:8545";
+// Sepolia deployed contract address
+const CONTRACT_ADDRESS = "0x33F4a2E02975Fe83516d122F4DA807f71836aAA8";
+const RPC_URL = "https://eth-sepolia.g.alchemy.com/v2/43BB0KpCnJSqwnBmX4EkO";
 const ABI = ["function shipmentTemperatures(uint256) public view returns (uint256)"];
 
 // TemperatureAlert event ABI
@@ -82,20 +71,20 @@ const Dashboard = () => {
   }, []);
 
   const getStatus = (t) => {
-    if (t === null) return { label: "LOADING", color: "#9CA3AF", bg: "#F3F4F6", icon: "⏳", message: "Fetching latest data..." };
-    if (t > 39) return { label: "CRITICAL BREACH", color: "#EF4444", bg: "#FEE2E2", icon: "🚨", message: "Immediate Action Required: Temperature exceeds safety limits. Data reverted at contract level." };
-    if (t > 25) return { label: "MODERATE WARNING", color: "#F59E0B", bg: "#FEF3C7", icon: "⚠️", message: "Warning: Temperature approaching V2 threshold. Review sensor calibration." };
-    return { label: "OPTIMAL", color: "#10B981", bg: "#D1FAE5", icon: "✅", message: "Optimal cold chain maintained. All parameters within safe range." };
+    if (t === null) return { label: "LOADING", color: "#6b7280", bg: "#f3f4f6", icon: "⏳", message: "Fetching latest data..." };
+    if (t > 39) return { label: "CRITICAL BREACH", color: "#dc2626", bg: "#fef2f2", icon: "🚨", message: "Immediate Action Required: Temperature exceeds safety limits. Data reverted at contract level." };
+    if (t > 25) return { label: "MODERATE WARNING", color: "#f59e0b", bg: "#fffbeb", icon: "⚠️", message: "Warning: Temperature approaching V2 threshold. Review sensor calibration." };
+    return { label: "OPTIMAL", color: "#10b981", bg: "#f0fdf4", icon: "✅", message: "Optimal cold chain maintained. All parameters within safe range." };
   };
 
   const status = getStatus(temp);
   const safeTemp = temp !== null ? temp : 0;
 
   const getTemperatureColor = () => {
-    if (temp === null) return "#9CA3AF";
-    if (temp > 39) return "#EF4444";
-    if (temp > 25) return "#F59E0B";
-    return "#10B981";
+    if (temp === null) return "#6b7280";
+    if (temp > 39) return "#dc2626"; // Red for critical
+    if (temp > 25) return "#f59e0b"; // Orange for warning
+    return "#10b981"; // Green for optimal
   };
 
   const formatLastUpdated = () => {
@@ -109,8 +98,48 @@ const Dashboard = () => {
 
   return (
     <div>
+      {/* RED ALERT OVERLAY */}
+      {alertActive && alertData && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(239, 68, 68, 0.95)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 9999,
+          animation: 'fadeInScale 0.3s ease-out'
+        }}>
+          <div style={{
+            background: '#FFF',
+            padding: '3rem',
+            borderRadius: '20px',
+            textAlign: 'center',
+            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+            maxWidth: '500px'
+          }}>
+            <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🚨</div>
+            <h2 style={{ color: '#DC2626', fontSize: '2rem', marginBottom: '1rem', fontWeight: 'bold' }}>TEMPERATURE BREACH!</h2>
+            <p style={{ fontSize: '1.1rem', color: '#555', marginBottom: '0.5rem' }}>
+              <strong>Shipment ID:</strong> #{alertData.shipmentId}
+            </p>
+            <p style={{ fontSize: '1.1rem', color: '#555', marginBottom: '0.5rem' }}>
+              <strong>Temperature:</strong> {alertData.temperature}°C
+            </p>
+            <p style={{ fontSize: '0.9rem', color: '#999', marginTop: '1rem' }}>
+              {alertData.timestamp}
+            </p>
+            <p style={{ fontSize: '0.85rem', color: '#DC2626', marginTop: '1.5rem', fontWeight: 'bold' }}>
+              ⏳ Auto-dismissing in {10 - Math.floor((Date.now() / 1000) % 10)} seconds...
+            </p>
+          </div>
+        </div>
+      )}
       <div className="page-title">
-        📦 Live Shipment Tracking
+        📊 Live Temperature Monitoring
       </div>
       
       <div className="grid-2">

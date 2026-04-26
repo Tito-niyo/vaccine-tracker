@@ -11,6 +11,8 @@ const Layout = ({ children, account, onConnect }) => {
     { path: '/audit', label: 'Audit & Security', icon: '🛡️', description: 'Security reports & analysis' }
   ];
 
+  const appPort = typeof window !== 'undefined' ? window.location.port || '4555' : '4555'
+
   const getWalletDisplay = () => {
     if (account === 'Not Connected') {
       return (
@@ -46,6 +48,7 @@ const Layout = ({ children, account, onConnect }) => {
             <span className="network-dot"></span>
             <span className="network-name">Sepolia Testnet</span>
             <span className="network-status">Live</span>
+            <span className="port-chip">PORT {appPort}</span>
           </div>
           
           <button 

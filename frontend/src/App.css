@@ -40,9 +40,9 @@ body {
   overflow: hidden;
 }
 
-/* Header Styles - GREEN BACKGROUND */
+/* Header Styles - ENHANCED BLUE/GREEN GRADIENT */
 .app-header {
-  background: linear-gradient(135deg, #0F6D3C 0%, #1F8A4C 100%);
+  background: linear-gradient(135deg, #1e40af 0%, #059669 50%, #0f766e 100%);
   border-bottom: none;
   padding: 0.875rem 2rem;
   display: flex;
@@ -138,6 +138,18 @@ body {
   color: #DCFCE7;
 }
 
+.port-chip {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.3rem 0.75rem;
+  margin-left: 0.5rem;
+  border-radius: 1rem;
+  color: #DCFCE7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .wallet-connect-btn {
   display: flex;
   align-items: center;
@@ -148,7 +160,7 @@ body {
   border-radius: 2rem;
   font-weight: 600;
   font-size: 0.85rem;
-  color: #0F6D3C;
+  color: #1e40af;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -162,7 +174,7 @@ body {
 
 .wallet-connect-btn.connected {
   background: #FFFFFF;
-  color: #0F6D3C;
+  color: #1e40af;
 }
 
 .wallet-address {
@@ -182,10 +194,10 @@ body {
   overflow: hidden;
 }
 
-/* Sidebar Navigation - GREEN BACKGROUND */
+/* Sidebar Navigation - ENHANCED BLUE/GREEN GRADIENT */
 .sidebar-nav {
   width: 280px;
-  background: linear-gradient(180deg, #0F6D3C 0%, #166534 100%);
+  background: linear-gradient(180deg, #1e40af 0%, #059669 50%, #0f766e 100%);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -363,7 +375,7 @@ body {
 
 /* Button Styles */
 .btn-primary {
-  background: linear-gradient(135deg, #1F8A4C, #166534);
+  background: linear-gradient(135deg, #1e40af, #059669);
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
@@ -379,7 +391,7 @@ body {
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(31, 138, 76, 0.3);
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.3);
 }
 
 .btn-primary:disabled {
@@ -543,9 +555,9 @@ code {
   color: #166534;
 }
 
-/* Footer - GREEN BACKGROUND */
+/* Footer - ENHANCED BLUE/GREEN GRADIENT */
 .app-footer {
-  background: linear-gradient(135deg, #0F6D3C 0%, #166534 100%);
+  background: linear-gradient(135deg, #1e40af 0%, #059669 50%, #0f766e 100%);
   padding: 0.75rem 2rem;
   display: flex;
   justify-content: space-between;

@@ -17,6 +17,7 @@ contract ShipmentTracker is Initializable, OwnableUpgradeable {
 
     // Requirement: Notify if temperature exceeds threshold [cite: 53, 59]
     event TemperatureAlert(uint256 indexed shipmentId, uint256 temperature);
+    event ThresholdChanged(uint256 indexed oldThreshold, uint256 indexed newThreshold);
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {
@@ -53,8 +54,11 @@ contract ShipmentTracker is Initializable, OwnableUpgradeable {
 
     /**
      * @dev Allows owner to update the safety threshold if requirements change.
+     * Emits ThresholdChanged event for audit trail.
      */
     function setThreshold(uint256 _newThreshold) public onlyOwner {
+        uint256 oldThreshold = temperatureThreshold;
         temperatureThreshold = _newThreshold;
+        emit ThresholdChanged(oldThreshold, _newThreshold);
     }
 }

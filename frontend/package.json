@@ -5,6 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:4555": "vite --port 4555",
+    "dev:4556": "vite --port 4556",
+    "dev:4557": "vite --port 4557",
+    "dev:4567": "vite --port 4567",
+    "dev:3333": "vite --port 3333",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
